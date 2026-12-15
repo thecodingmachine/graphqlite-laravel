@@ -7,52 +7,27 @@ namespace TheCodingMachine\GraphQLite\Laravel\Annotations;
 use Attribute;
 use BadMethodCallException;
 use TheCodingMachine\GraphQLite\Annotations\ParameterAnnotationInterface;
-use function is_string;
-use function ltrim;
 
 /**
- * Use this annotation to validate a parameter for a query or mutation.
- *
- * @Annotation
- * @Target({"METHOD"})
- * @Attributes({
- *   @Attribute("for", type = "string"),
- *   @Attribute("rule", type = "string")
- * })
+ * Use this attribute to validate a parameter for a query or mutation.
+ * For instance: #[Validate("email")]
  */
 #[Attribute(Attribute::TARGET_PARAMETER)]
 class Validate implements ParameterAnnotationInterface
 {
-    /** @var string */
-    private $for;
-    /** @var string */
-    private $rule;
-
-    /**
-     * @param array<string, mixed>|string $rule
-     */
-    public function __construct($rule = [])
+    public function __construct(private string $rule)
     {
-        $values = $rule;
-        if (is_string($values)) {
-            $this->rule = $values;
-        } else {
-            $this->rule = $values['rule'] ?? $values['value'] ?? null;
-            if (isset($values['for'])) {
-                $this->for = ltrim($values['for'], '$');
-            }
-        }
-        if (! is_string($this->rule) || $this->rule === '') {
-            throw new BadMethodCallException('The @Validate annotation must be passed a rule. For instance: "#[Validate("email")]" in PHP 8+ or "@Validate(for="$email", rule="email")" in PHP 7+');
+        if ($rule === '') {
+            throw new BadMethodCallException('The #[Validate] attribute must be passed a rule. For instance: #[Validate("email")]');
         }
     }
 
+    /**
+     * Only used by GraphQLite for annotations placed on a method, which #[Validate] cannot be.
+     */
     public function getTarget(): string
     {
-        if ($this->for === null) {
-            throw new BadMethodCallException('The @Validate annotation must be passed a target. For instance: "@Validate(for="$email", rule="email")"');
-        }
-        return $this->for;
+        throw new BadMethodCallException('The #[Validate] attribute must be placed on a parameter.');
     }
 
     public function getRule(): string

@@ -4,53 +4,23 @@ namespace TheCodingMachine\GraphQLite\Laravel\Annotations;
 
 use BadMethodCallException;
 use PHPUnit\Framework\TestCase;
-use TheCodingMachine\GraphQLite\Laravel\Annotations\Validate;
 
 class ValidateTest extends TestCase
 {
     public function testStringArgument(): void
     {
-        $validator = new Validate('any-rule');
-        $this->assertEquals('any-rule', $validator->getRule());
+        $this->assertEquals('any-rule', (new Validate('any-rule'))->getRule());
     }
 
-    public function testArrayArgument(): void
+    public function testNamedArgument(): void
     {
-        $validator = new Validate(['rule' => 'any-rule']);
-        $this->assertEquals('any-rule', $validator->getRule());
-    }
-
-    public function testArrayArgumentWithRuleAndForProperties(): void
-    {
-        $validator = new Validate([
-            'rule' => 'any-rule',
-            'for' => 'any-for',
-        ]);
-        $this->assertEquals('any-rule', $validator->getRule());
-        $this->assertEquals('any-for', $validator->getTarget());
+        $this->assertEquals('any-rule', (new Validate(rule: 'any-rule'))->getRule());
     }
 
     public function testRuleShouldNotBeEmpty(): void
     {
         $this->expectException(BadMethodCallException::class);
         new Validate('');
-    }
-
-    public function testArrayWithoutRuleThrows(): void
-    {
-        $this->expectException(BadMethodCallException::class);
-        new Validate(['for' => 'x']);
-    }
-
-    public function testNonStringRuleThrows(): void
-    {
-        $this->expectException(BadMethodCallException::class);
-        new Validate(['for' => 'x', 'rule' => ['required', 'email']]);
-    }
-
-    public function testDoctrineValueKey(): void
-    {
-        $this->assertEquals('email', (new Validate(['value' => 'email']))->getRule());
     }
 
     public function testZeroRuleIsAccepted(): void
