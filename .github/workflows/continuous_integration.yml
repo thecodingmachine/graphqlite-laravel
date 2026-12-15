@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - master
+      - 7.x
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

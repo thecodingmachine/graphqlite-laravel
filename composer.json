@@ -50,9 +50,6 @@
         }
     },
     "extra": {
-        "branch-alias": {
-            "dev-7.x": "7.0.x-dev"
-        },
         "laravel": {
             "providers": [
                 "TheCodingMachine\\GraphQLite\\Laravel\\Providers\\GraphQLiteServiceProvider"
