@@ -35,6 +35,15 @@ class GraphQLiteServiceProviderTest extends TestCase
         $response->assertJson(["data" => ["test" => "foo"]]);
     }
 
+    public function testTypesNamespaceWithTrailingBackslash()
+    {
+        // The default "types" namespace is 'App\\': kcs/class-finder matches no class with the trailing backslash
+        $this->assertSame('App\\', config('graphqlite.types', 'App\\'));
+        $response = $this->json('POST', '/graphql', ['query' => '{ testType { name } }']);
+        $this->assertSame(200, $response->getStatusCode(), $response->getContent());
+        $response->assertJson(["data" => ["testType" => ["name" => "bar"]]]);
+    }
+
     public function testAuthentication()
     {
         $response = $this->json('POST', '/graphql', ['query' => '{ testLogged }']);

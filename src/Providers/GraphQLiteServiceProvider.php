@@ -161,11 +161,12 @@ class GraphQLiteServiceProvider extends ServiceProvider
             if (!is_iterable($types)) {
                 $types = [ $types ];
             }
+            // kcs/class-finder matches no class in a namespace written with a backslash at either end ('App\\')
             foreach ($controllers as $namespace) {
-                $service->addNamespace($namespace);
+                $service->addNamespace(trim($namespace, '\\'));
             }
             foreach ($types as $namespace) {
-                $service->addNamespace($namespace);
+                $service->addNamespace(trim($namespace, '\\'));
             }
 
             if ($this->app->environment('production')) {

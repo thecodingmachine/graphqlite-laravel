@@ -4,6 +4,7 @@
 namespace App\Http\Controllers;
 
 
+use App\Types\TestType;
 use Illuminate\Pagination\LengthAwarePaginator;
 use TheCodingMachine\GraphQLite\Annotations\Logged;
 use TheCodingMachine\GraphQLite\Annotations\Query;
@@ -15,6 +16,12 @@ class TestController
     public function test(): string
     {
         return 'foo';
+    }
+
+    #[Query]
+    public function testType(): TestType
+    {
+        return new TestType();
     }
 
     #[Query]
